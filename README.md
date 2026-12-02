@@ -11,6 +11,10 @@
   <a href="README.tr.md">Türkçe</a>
 </p>
 
+> **Fork / 二次修改版** — Based on the open-source project [rustyfiles](https://github.com/rustyfiles/rustyfiles) (MIT License, original author Özer Güzel / gelenmedya).
+> This fork adds: **horizontal favorites strip** (groups / collapse / custom colors / real colored folder icons), **dual-window compare mode**, and a **portable (green) build**.
+> See [`CHANGES.md`](./CHANGES.md) for the full diff vs upstream, and [`PORTABLE.md`](./PORTABLE.md) for usage + how to create favorite groups.
+
 <img alt="rustyfiles: a file manager for Windows and macOS that never freezes. Written in Rust. Drawn as a rustyfiles window on a folder of 100,000 files, opened in 281 ms" src="docs/readme/cover.png" width="100%">
 
 <p align="center">
