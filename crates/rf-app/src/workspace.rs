@@ -3919,13 +3919,16 @@ impl Workspace {
             guard.insert(path.to_path_buf(), picture.clone());
             picture
         };
-        let chip = |_group_ix: usize, path: &Path, p: &Palette, cx: &mut Context<Self>, tint: Option<Hsla>| {
+        let chip = |group_ix: usize, slot_ix: usize, path: &Path, p: &Palette, cx: &mut Context<Self>, tint: Option<Hsla>| {
             let name = path
                 .file_name()
                 .map(|n| n.to_string_lossy().into_owned())
                 .unwrap_or_else(|| path.to_string_lossy().into_owned());
             let active = cur == Location::Path(path.to_path_buf());
             let path = path.to_path_buf();
+            // A unique element id per chip (group index + slot): identical ids across chips confuse gpui's hit-testing
+            // (a click can land on a different chip's region, or be dropped), which is what made the chips look unclickable.
+            let chip_id = format!("sb-fav-chip-{group_ix}-{slot_ix}");
             // The folder's own picture when it has one; otherwise the star (tinted by the group's colour, if it has one).
             let icon: AnyElement = match pic_of(&path) {
                 Some(picture) => gpui_kit::img(picture).size(px(18.)).object_fit(ObjectFit::Contain).flex_shrink_0().into_any_element(),
@@ -3935,7 +3938,7 @@ impl Workspace {
                 }
             };
             div()
-                .id("sb-fav-chip")
+                .id(chip_id)
                 .h(px(28.))
                 .px_2()
                 .py_0p5()
@@ -4029,8 +4032,8 @@ impl Workspace {
                     })),
             );
             if open {
-                for path in folders.iter() {
-                    strip = strip.child(chip(i, path, p, cx, tint));
+                for (slot, path) in folders.iter().enumerate() {
+                    strip = strip.child(chip(i, slot, path, p, cx, tint));
                 }
             }
         }
