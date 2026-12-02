@@ -3957,6 +3957,7 @@ impl Workspace {
                     let p2 = path.clone();
                     cx.listener(move |this, _, window, cx| {
                         this.navigate(Location::Path(p2.clone()), window, cx);
+                        cx.notify();
                     })
                 })
                 .on_mouse_down(
